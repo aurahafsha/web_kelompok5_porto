@@ -2,55 +2,32 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Proyek;
-use Illuminate\Http\Request;
-
 class SiswaController extends Controller
 {
     public function dashboard()
     {
-        return view('siswa.dashboard');
-    }
+        // Data sementara; ganti dengan query dari Model/database bila sudah siap.
+        $ringkasan = [
+            ['angka' => 25, 'label' => 'Total Karya Saya',    'ikon' => 'kotak'],
+            ['angka' => 20, 'label' => 'Karya dipublikasikan', 'ikon' => 'cek'],
+            ['angka' => 3,  'label' => 'Menunggu Review',     'ikon' => 'jam'],
+            ['angka' => 2,  'label' => 'Perlu Revisi',        'ikon' => 'seru'],
+        ];
 
-    public function create()
-    {
-        return view('siswa.upload-proyek');
-    }
+        $aktivitas = [
+            'bulan' => ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'],
+            'nilai' => [33, 22, 24, 45, 55, 58, 72, 63, 64, 50, 51, 49],
+            'sorot' => 7, // indeks bulan yang diberi tooltip (Agu)
+            'tooltip' => ['tanggal' => '15 Mei 2026', 'jumlah' => 2],
+        ];
 
-    public function store(Request $request)
-    {
-        // TODO Tahap 4: validasi, upload thumbnail dan galeri, set status 'pending'
-        abort(501, 'Belum diimplementasikan (Tahap 4)');
-    }
+        $kategori = [
+            ['nama' => 'Website', 'warna' => '#1ea5e9', 'jumlah' => 12],
+            ['nama' => 'Mobile',  'warna' => '#a65cf2', 'jumlah' => 8],
+            ['nama' => 'Game',    'warna' => '#ec4899', 'jumlah' => 5],
+            ['nama' => 'Design',  'warna' => '#f5b82e', 'jumlah' => 3],
+        ];
 
-    public function edit(Proyek $proyek)
-    {
-        // TODO Tahap 4: pastikan proyek milik siswa yang login ($this->authorize)
-        return view('siswa.edit-proyek', compact('proyek'));
-    }
-
-    public function update(Request $request, Proyek $proyek)
-    {
-        abort(501, 'Belum diimplementasikan (Tahap 4)');
-    }
-
-    public function destroy(Proyek $proyek)
-    {
-        abort(501, 'Belum diimplementasikan (Tahap 4)');
-    }
-
-    public function profil()
-    {
-        return view('siswa.profil-saya');
-    }
-
-    public function updateProfil(Request $request)
-    {
-        abort(501, 'Belum diimplementasikan (Tahap 4)');
-    }
-
-    public function simpanTestimoni(Request $request)
-    {
-        abort(501, 'Belum diimplementasikan (Tahap 4)');
+        return view('siswa.dashboard', compact('ringkasan', 'aktivitas', 'kategori'));
     }
 }
