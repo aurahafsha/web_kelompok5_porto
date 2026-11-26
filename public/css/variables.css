@@ -1,0 +1,8 @@
+:root {
+    --warna-utama: #d4537e;
+    --warna-utama-terang: #f8c6dd;
+    --warna-teks: #4b1528;
+    --warna-latar: #ffffff;
+    --font-utama: 'Inter', sans-serif;
+    --radius-kartu: 12px;
+}
