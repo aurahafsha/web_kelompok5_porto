@@ -388,7 +388,7 @@
                 </div>
             @endif
 
-            <form class="login-form" method="POST" action="{{ route('login.admin.proses') }}">
+            <form class="login-form" method="POST" action="{{ route('login.siswa.proses') }}">
                 @csrf
 
                 <label>
